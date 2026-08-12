@@ -49,7 +49,7 @@ const teamMembers = [
         <div class="col-span-12 lg:col-span-7 overflow-hidden">
           <!-- Container Utama Accordion -->
           <div
-            class="group/accordion flex flex-col lg:flex-row lg:flex-nowrap items-center h-[500px] w-full mx-auto font-anton uppercase"
+            class="group/accordion flex flex-col lg:flex-row lg:flex-nowrap items-center h-[500px] w-full mx-auto font-anton uppercase lg:gap-4"
           >
             <div
               v-for="(member, index) in teamMembers"

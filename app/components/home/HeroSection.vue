@@ -43,17 +43,29 @@
           </h2>
         </div>
       </div>
-      <div class="title-hero col-span-12 lg:col-span-8 lg:col-start-3">
-        <span class="font-anton font-regular text-yellow-400 text-[96px] lg:text-[184px] uppercase"
-          >creative</span
+      <!-- Wrapper utama menggunakan class `group` -->
+      <div class="group contents cursor-pointer">
+        <!-- Div Pertama -->
+        <div
+          class="title-hero col-span-12 lg:col-span-8 lg:col-start-3 transition-transform duration-300 ease-out origin-center group-hover:-rotate-3"
         >
-      </div>
-      <div
-        class="title-hero col-span-12 lg:col-span-8 lg:col-start-3 lg:row-start-2 mt-[-100px] lg:mt-[-200px]"
-      >
-        <span class="font-anton font-regular text-yellow-400 text-[96px] lg:text-[184px] uppercase"
-          >agency</span
+          <span
+            class="font-anton font-regular text-semantic-0 text-[96px] lg:text-[184px] uppercase leading-none"
+          >
+            creative
+          </span>
+        </div>
+
+        <!-- Div Kedua -->
+        <div
+          class="title-hero col-span-12 lg:col-span-8 lg:col-start-3 lg:row-start-2 transition-transform duration-300 ease-out origin-center group-hover:rotate-3"
         >
+          <span
+            class="font-anton font-regular text-semantic-0 text-[96px] lg:text-[184px] uppercase leading-none"
+          >
+            agency
+          </span>
+        </div>
       </div>
       <div
         class="hidden lg:block col-span-12 lg:col-span-2 lg:row-start-2 lg:col-start-11 justify-start place-content-start place-items-start ml-[-50px] space-y-4"
@@ -63,7 +75,7 @@
           numquam consectetur odio hic tempora illo quas!
         </p>
         <button
-          class="bg-transparent flex items-center gap-2 text-white font-anton border-2 border-yellow-400 font-regular uppercase text-[16px] tracking-wider py-2 px-6 hover:bg-yellow-500 transition duration-300"
+          class="bg-transparent flex items-center gap-2 text-white hover:text-black font-anton border-2 border-semantic-0 font-regular uppercase text-[16px] tracking-wider py-2 px-6 hover:bg-semantic-0 transition duration-300"
         >
           Get Started
           <div
@@ -76,7 +88,7 @@
     </div>
 
     <!-- Container Utama (Yellow Banner) -->
-    <div class="absolute bottom-0 w-full bg-yellow-400 overflow-hidden py-3 md:py-5 select-none">
+    <div class="absolute bottom-0 w-full bg-semantic-0 overflow-hidden py-3 md:py-5 select-none">
       <!-- Wrapper Animasi -->
       <div class="flex whitespace-nowrap animate-marquee">
         <!-- Blok Teks Pertama -->

@@ -31,11 +31,11 @@ const props = defineProps<{
         </div>
         <div class="hidden md:block lg:col-span-4 lg:col-start-9 lg:row-start-2">
           <button
-            class="border-2 border-primary-0 px-6 py-2 flex items-center gap-2 uppercase font-anton tracking-widest"
+            class="border-2 border-primary-0 px-6 py-2 flex items-center gap-2 uppercase font-anton tracking-widest hover:bg-primary-0 hover:text-neutral-0 transition duration-300"
           >
             contact us
             <div
-              class="flex items-center justify-center w-4 h-4 rounded-full bg-secondary-0 text-white"
+              class="flex items-center justify-center w-4 h-4 rounded-full bg-secondary-0 text-white hover:bg-neutral-0 hover:text-secondary-0 transition duration-300"
             >
               <Icon name="oui:arrow-right" size="12px" />
             </div>
@@ -51,7 +51,7 @@ const props = defineProps<{
     Desktop: flex-row sejajar, tinggi kolom murni h-fit
   -->
       <div class="flex flex-wrap lg:items-start gap-8">
-        <PortfolioGrid :portfolios="[...portfolios].reverse()" />
+        <PortfolioGrid :portfolios="[...portfolios].reverse()" :show-cta="true" />
       </div>
     </div>
   </section>

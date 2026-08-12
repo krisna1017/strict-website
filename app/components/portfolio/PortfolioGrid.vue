@@ -1,8 +1,15 @@
 <script setup lang="ts">
 import type { Portfolio } from '~/types/portfolio'
-defineProps<{
-  portfolios: Portfolio[]
-}>()
+
+withDefaults(
+  defineProps<{
+    portfolios: Portfolio[]
+    showCta?: boolean
+  }>(),
+  {
+    showCta: false,
+  }
+)
 </script>
 
 <template>
@@ -12,7 +19,8 @@ defineProps<{
         <PortfolioCard v-if="index % 2 === 1" :portfolio="portfolio" />
       </template>
 
-      <PortfolioCTA />
+      <!-- cta hanya jika showCta adalah true -->
+      <PortfolioCTA v-if="showCta" />
     </div>
 
     <div class="space-y-10 order-1 lg:order-2">

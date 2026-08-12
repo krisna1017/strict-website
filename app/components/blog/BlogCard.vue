@@ -9,7 +9,13 @@ defineProps<{
 <template>
   <article class="group">
     <NuxtLink :to="`/blog/${blog.slug}`">
-      <img :src="blog.thumbnail" :alt="blog.title" class="object-cover w-full h-[361px]" />
+      <div class="overflow-hidden h-[361px] w-full">
+        <img
+          :src="blog.thumbnail"
+          :alt="blog.title"
+          class="object-cover w-full h-full transition-transform duration-500 ease-out hover:scale-110 hover:brightness-125"
+        />
+      </div>
 
       <div class="mt-3">
         <div class="flex items-center gap-2 font-poppins">

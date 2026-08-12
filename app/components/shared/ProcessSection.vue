@@ -1,9 +1,29 @@
+<script setup lang="ts">
+type Props = {
+  variant?: 'dark' | 'light'
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  variant: 'dark',
+})
+
+const backgroundClass = computed(() => {
+  return props.variant === 'light' ? 'bg-neutral-0 text-secondary-0' : 'bg-secondary-0 text-white'
+})
+
+const textClass = computed(() => {
+  return props.variant === 'light' ? 'text-secondary-0' : 'text-white'
+})
+</script>
+
 <template>
-  <section class="min-h-screen bg-secondary-0 py-16 font-poppins text-white">
+  <section :class="['min-h-screen py-16 font-poppins', backgroundClass]">
     <!-- top -->
     <div class="flex items-center gap-3 max-w-7xl mx-auto px-4 md:px-8 mb-4">
       <Icon name="streamline:star-2-solid" size="30px" class="bg-semantic-0" />
-      <span class="font-anton font-regular text-[16px] uppercase">our proven process</span>
+      <span :class="['font-anton font-regular text-[16px] uppercase', textClass]"
+        >our proven process</span
+      >
     </div>
     <div
       class="grid grid-cols-12 row-span-2 max-w-7xl h-auto place-items-start px-4 md:px-8 gap-4 mb-10 mx-auto"
@@ -14,7 +34,7 @@
         </h2>
       </div>
       <div class="get-started col-span-12 lg:col-span-6 row-span-2">
-        <p class="text-white opacity-50 text-justify">
+        <p :class="['opacity-50 text-justify', textClass]">
           Lorem ipsum dolor sit amet consectetur adipisicing elit. Fuga distinctio qui dolore
           necessitatibus itaque libero laudantium veniam ad deleniti obcaecati quisquam, voluptate
           eum nostrum, temporibus repellendus harum iure commodi enim.

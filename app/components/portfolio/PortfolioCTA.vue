@@ -13,11 +13,11 @@
 
     <NuxtLink to="/portfolio">
       <button
-        class="mt-4 border-2 border-yellow-400 px-6 py-3 flex items-center gap-2 uppercase font-anton text-sm tracking-widest"
+        class="mt-4 border-2 border-semantic-0 px-6 py-3 flex items-center gap-2 uppercase font-anton text-sm tracking-widest hover:text-black hover:bg-semantic-0 transition duration-300"
       >
         View All Portfolio
         <div
-          class="flex items-center justify-center w-4 h-4 rounded-full bg-white text-secondary-0"
+          class="flex items-center justify-center w-4 h-4 rounded-full bg-white text-secondary-0 hover:bg-secondary-0 hover:text-neutral-0 transition duration-300"
         >
           <Icon name="oui:arrow-right" size="12px" />
         </div>

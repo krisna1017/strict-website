@@ -1,5 +1,5 @@
 <template>
-  <section class="min-h-screen bg-white py-16 font-poppins">
+  <section class="min-h-screen bg-neutral-0 py-16 font-poppins">
     <!-- top -->
     <div class="flex items-center gap-3 max-w-7xl px-4 md:px-8 mx-auto">
       <Icon name="streamline:star-2-solid" size="30px" class="bg-semantic-0" />

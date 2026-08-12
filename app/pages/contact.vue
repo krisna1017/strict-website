@@ -1,5 +1,13 @@
+<script setup lang="ts">
+import PageHero from '~/components/shared/PageHero.vue'
+
+const { data: hero, error } = await usePageHero('contact')
+</script>
+
 <template>
   <div>
-    <h1>welcome to contact page</h1>
+    <main>
+      <PageHero v-if="hero" :data="hero" />
+    </main>
   </div>
 </template>

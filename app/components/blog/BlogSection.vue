@@ -29,11 +29,11 @@ defineProps<{
 
           <NuxtLink to="/blog">
             <div
-              class="mt-4 uppercase tracking-widest py-2 px-6 border-2 flex items-center gap-2 border-primary-0 w-fit"
+              class="mt-4 uppercase tracking-widest py-2 px-6 border-2 flex items-center gap-2 border-primary-0 w-fit hover:bg-primary-0 hover:text-neutral-0 transition duration-300"
             >
               View All Blog
               <div
-                class="flex items-center justify-center w-4 h-4 rounded-full bg-secondary-0 text-white"
+                class="flex items-center justify-center w-4 h-4 rounded-full bg-secondary-0 text-white hover:bg-neutral-0 hover:text-secondary-0 transition duration-300"
               >
                 <Icon name="oui:arrow-right" size="12px" />
               </div>

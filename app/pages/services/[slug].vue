@@ -1,41 +1,37 @@
 <script setup lang="ts">
-const route = useRoute()
+import { services } from '~~/server/data/services'
+import PageHero from '~/components/shared/PageHero.vue'
+import ServiceDetail from '~/components/service/ServiceDetail.vue'
 
-const { getService } = useService()
+const route = useRoute()
 
 const slug = String(route.params.slug)
 
-const { data: service, error } = await getService(slug)
+const currentService = services.find((service) => service.slug === slug)
 
-const currentService = computed(() =>
-  Array.isArray(service.value) ? service.value[0] : service.value
-)
-
-const normalizedService = computed(() => {
-  const value = currentService.value
-
-  if (!value) return null
-
-  return {
-    ...value,
-    variant: value.variant === 'blue' ? 'blue' : 'dark',
-  }
-})
-
-if (error.value || !normalizedService.value) {
+if (!currentService) {
   throw createError({
     statusCode: 404,
     statusMessage: 'Service tidak ditemukan',
   })
 }
 
+const normalizedService = {
+  ...currentService,
+  variant: currentService.variant === 'blue' ? 'blue' : 'dark',
+}
+
+const otherServices = services.filter((service) => service.slug !== slug)
+
 useHead({
-  title: normalizedService.value.title,
+  title: normalizedService.title,
 })
 </script>
 
 <template>
-  <main v-if="normalizedService" class="min-h-screen bg-[#242526] text-white">
-    <ServiceDetail :service="normalizedService" />
+  <main>
+    <PageHero :data="normalizedService" />
+
+    <ServiceDetail :service="normalizedService" :other-services="otherServices" />
   </main>
 </template>

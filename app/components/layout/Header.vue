@@ -47,9 +47,7 @@ onUnmounted(() => {
       isVisible ? 'translate-y-0' : '-translate-y-full',
     ]"
   >
-    <nav
-      class="max-w-7xl mx-auto flex items-center justify-between px-4 lg:px-8 h-[88px] lg:h-[148px]"
-    >
+    <nav class="max-w-7xl mx-auto flex items-center justify-between px-4 lg:px-8 h-[88px] lg:h-28">
       <div class="text-[30px] md:text-[58px] font-poppins font-black text-white">Strict.</div>
 
       <!-- Desktop Navigation -->

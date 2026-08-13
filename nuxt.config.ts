@@ -4,4 +4,9 @@ export default defineNuxtConfig({
   devtools: { enabled: false },
   css: ['~/assets/css/include.css'],
   modules: ['@nuxtjs/tailwindcss', '@nuxt/icon'],
+  runtimeConfig: {
+    resendApiKey: '',
+    contactEmail: '',
+    contactFrom: '',
+  },
 })

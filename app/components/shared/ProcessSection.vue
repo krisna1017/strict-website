@@ -17,7 +17,7 @@ const textClass = computed(() => {
 </script>
 
 <template>
-  <section :class="['min-h-screen py-16 font-poppins', backgroundClass]">
+  <section :class="['h-full py-16 font-poppins', backgroundClass]">
     <!-- top -->
     <div class="flex items-center gap-3 max-w-7xl mx-auto px-4 md:px-8 mb-4">
       <Icon name="streamline:star-2-solid" size="30px" class="bg-semantic-0" />

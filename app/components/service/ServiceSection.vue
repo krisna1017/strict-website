@@ -7,7 +7,7 @@ defineProps<{
 </script>
 
 <template>
-  <section class="min-h-screen bg-[#242526] py-16 font-poppins">
+  <section class="h-full bg-[#242526] py-16 font-poppins">
     <!-- TOP -->
     <div
       class="grid grid-cols-12 max-w-7xl h-auto place-items-start px-4 lg:px-8 gap-6 mb-10 mx-auto"

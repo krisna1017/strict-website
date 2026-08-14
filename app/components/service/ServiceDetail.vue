@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import type { Service } from '~/types/service'
+import ProcessSection from '~/components/shared/ProcessSection.vue'
+import FaqSection from '~/components/service/FaqSection.vue'
 
 defineProps<{
   service: Service
@@ -9,10 +11,10 @@ defineProps<{
 
 <template>
   <section class="max-w-7xl mx-auto px-4 lg:px-8 py-20">
-    <div class="grid grid-cols-12 gap-4">
+    <div class="grid grid-cols-12 gap-4 mb-6">
       <div class="col-span-8 space-y-4">
         <!-- Image -->
-        <div class="w-full h-[400px] lg:h-[600px]">
+        <div class="w-full h-[400px] lg:h-[500px]">
           <img :src="service.image" :alt="service.title" class="w-full h-full object-cover" />
         </div>
         <div class="flex justify-between items-center">
@@ -41,5 +43,49 @@ defineProps<{
         </div>
       </div>
     </div>
+
+    <h2 class="font-anton text-3xl uppercase mb-4">what we offer</h2>
+
+    <div class="grid grid-cols-12 gap-4">
+      <div class="col-span-12 md:col-span-4 p-6 bg-secondary-0 space-y-4">
+        <div class="flex gap-4 items-center">
+          <div class="p-1 rounded-full bg-semantic-0 flex items-center justify-center shrink-0">
+            <Icon name="bitcoin-icons:node-0-connections-outline" class="w-12 h-12 text-black" />
+          </div>
+          <span class="font-anton uppercase text-2xl text-white">collaboration</span>
+        </div>
+        <p class="text-gray-300 text-justify font-poppins">
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Quod consectetur voluptate
+          praesentium, modi quis perferendis ea sequi cupiditate excepturi doloribus quasi
+        </p>
+      </div>
+      <div class="col-span-12 md:col-span-4 p-6 bg-secondary-0 space-y-4">
+        <div class="flex gap-4 items-center">
+          <div class="p-1 rounded-full bg-semantic-0 flex items-center justify-center shrink-0">
+            <Icon name="bitcoin-icons:node-0-connections-outline" class="w-12 h-12 text-black" />
+          </div>
+          <span class="font-anton uppercase text-2xl text-white">collaboration</span>
+        </div>
+        <p class="text-gray-300 text-justify font-poppins">
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Quod consectetur voluptate
+          praesentium, modi quis perferendis ea sequi cupiditate excepturi doloribus quasi
+        </p>
+      </div>
+      <div class="col-span-12 md:col-span-4 p-6 bg-secondary-0 space-y-4">
+        <div class="flex gap-4 items-center">
+          <div class="p-1 rounded-full bg-semantic-0 flex items-center justify-center shrink-0">
+            <Icon name="bitcoin-icons:node-0-connections-outline" class="w-12 h-12 text-black" />
+          </div>
+          <span class="font-anton uppercase text-2xl text-white">collaboration</span>
+        </div>
+        <p class="text-gray-300 text-justify font-poppins">
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Quod consectetur voluptate
+          praesentium, modi quis perferendis ea sequi cupiditate excepturi doloribus quasi
+        </p>
+      </div>
+    </div>
   </section>
+
+  <ProcessSection variant="dark" />
+  <FaqSection />
 </template>

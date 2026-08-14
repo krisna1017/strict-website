@@ -1,5 +1,7 @@
-<script setup>
+<script setup="ts">
 import { ref, onMounted, onUnmounted } from 'vue'
+
+const route = useRoute()
 
 const isOpen = ref(false)
 const isVisible = ref(true)
@@ -54,12 +56,30 @@ onUnmounted(() => {
       <ul
         class="hidden md:flex justify-between uppercase text-[16px] md:text-[24px] text-slate-200 gap-8 font-anton"
       >
-        <li><NuxtLink to="/" active-class="text-yellow-400">Home</NuxtLink></li>
-        <li><NuxtLink to="/about" active-class="text-yellow-400">About</NuxtLink></li>
-        <li><NuxtLink to="/services" active-class="text-yellow-400">Services</NuxtLink></li>
-        <li><NuxtLink to="/portfolio" active-class="text-yellow-400">Portfolio</NuxtLink></li>
-        <li><NuxtLink to="/blog" active-class="text-yellow-400">Blog</NuxtLink></li>
-        <li><NuxtLink to="/contact" active-class="text-yellow-400">Contact</NuxtLink></li>
+        <li><NuxtLink to="/" active-class="text-semantic-0">Home</NuxtLink></li>
+        <li><NuxtLink to="/about" active-class="text-semantic-0">About</NuxtLink></li>
+        <li>
+          <NuxtLink
+            to="/services"
+            :class="route.path.startsWith('/services') ? 'text-semantic-0' : ''"
+            >Services</NuxtLink
+          >
+        </li>
+        <li>
+          <NuxtLink
+            to="/portfolio"
+            :class="route.path.startsWith('/portfolio') ? 'text-semantic-0' : ''"
+            >Portfolio</NuxtLink
+          >
+        </li>
+        <li>
+          <NuxtLink to="/blog" :class="route.path.startsWith('/blog') ? 'text-semantic-0' : ''"
+            >Blog</NuxtLink
+          >
+        </li>
+        <li>
+          <NuxtLink to="/contact" active-class="text-semantic-0">Contact</NuxtLink>
+        </li>
       </ul>
 
       <!-- WhatsApp Button -->
@@ -67,7 +87,7 @@ onUnmounted(() => {
         href="https://wa.me/1234567890"
         target="_blank"
         rel="noopener noreferrer"
-        class="hidden lg:block uppercase text-white border border-[#F1D500] px-6 py-2 font-anton tracking-wider text-[24px]"
+        class="hidden lg:block uppercase text-white border border-semantic-0 px-6 py-2 font-anton tracking-wider text-[24px]"
       >
         whatsapp
       </a>
@@ -109,30 +129,39 @@ onUnmounted(() => {
       >
         <ul class="flex flex-col gap-6 uppercase text-[20px] tracking-wider font-anton">
           <li>
-            <NuxtLink to="/" active-class="text-yellow-400" @click="isOpen = false">Home</NuxtLink>
+            <NuxtLink to="/" active-class="text-semantic-0" @click="isOpen = false">Home</NuxtLink>
           </li>
           <li>
-            <NuxtLink to="/about" active-class="text-yellow-400" @click="isOpen = false"
+            <NuxtLink to="/about" active-class="text-semantic-0" @click="isOpen = false"
               >About</NuxtLink
             >
           </li>
           <li>
-            <NuxtLink to="/services" active-class="text-yellow-400" @click="isOpen = false"
+            <NuxtLink
+              to="/services"
+              :class="route.path.startsWith('/services') ? 'text-semantic-0' : ''"
+              @click="isOpen = false"
               >Services</NuxtLink
             >
           </li>
           <li>
-            <NuxtLink to="/portfolio" active-class="text-yellow-400" @click="isOpen = false"
+            <NuxtLink
+              to="/portfolio"
+              :class="route.path.startsWith('/portfolio') ? 'text-semantic-0' : ''"
+              @click="isOpen = false"
               >Portfolio</NuxtLink
             >
           </li>
           <li>
-            <NuxtLink to="/blog" active-class="text-yellow-400" @click="isOpen = false"
+            <NuxtLink
+              to="/blog"
+              :class="route.path.startsWith('/blog') ? 'text-semantic-0' : ''"
+              @click="isOpen = false"
               >Blog</NuxtLink
             >
           </li>
           <li>
-            <NuxtLink to="/contact" active-class="text-yellow-400" @click="isOpen = false"
+            <NuxtLink to="/contact" active-class="text-semantic-0" @click="isOpen = false"
               >Contact</NuxtLink
             >
           </li>

@@ -6,7 +6,7 @@ export const blogs: Blog[] = [
     title: 'Belajar Nuxt 4',
     slug: 'belajar-nuxt-4',
     excerpt: 'Panduan memulai Nuxt 4.',
-    content: 'Isi artikel Nuxt 4...',
+    content: 'Isi artikel Nuxt...',
     thumbnail: '/images/blog/blog-1.jpg',
     category: 'Development',
     author: 'Krisna',

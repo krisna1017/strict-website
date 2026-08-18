@@ -36,16 +36,18 @@ const toggleFAQ = (index: number) => {
 </script>
 
 <template>
-  <section class="py-16 bg-neutral-0 font-anton h-full max-w-7xl mx-auto px-4 lg:px-8">
+  <section
+    class="py-16 bg-neutral-0 font-anton h-full text-secondary-0 max-w-7xl mx-auto px-4 lg:px-8"
+  >
     <div class="flex flex-col gap-4">
       <div class="flex items-center gap-3">
         <Icon name="streamline:star-2-solid" size="30px" class="bg-semantic-0" />
         <span class="font-anton font-regular text-[16px] uppercase">our faq</span>
       </div>
-      <h1 class="font-anton text-6xl uppercase">answers to your burning questions.</h1>
+      <h1 class="font-anton text-4xl md:text-6xl uppercase">answers to your burning questions.</h1>
     </div>
     <div class="grid grid-cols-12 gap-4 mt-12 h-fit">
-      <div class="col-span-7 space-y-4">
+      <div class="col-span-12 md:col-span-7 space-y-4">
         <div v-for="(faq, index) in FAQs" :key="faq.question">
           <!-- Question -->
           <div class="overflow-hidden flex items-center justify-between">
@@ -54,7 +56,7 @@ const toggleFAQ = (index: number) => {
               class="faq-button w-full flex items-center justify-between text-left hover:bg-zinc-50 transition-colors"
               @click="toggleFAQ(index)"
             >
-              <span class="text-2xl text-black font-anton uppercase">
+              <span class="text-xl tracking-wide md:text-2xl text-black font-anton uppercase">
                 {{ faq.question }}
               </span>
 
@@ -91,12 +93,12 @@ const toggleFAQ = (index: number) => {
           </div>
         </div>
       </div>
-      <div class="col-span-5 bg-secondary-0 p-6">
+      <div class="col-span-12 md:col-span-5 bg-secondary-0 p-6 mt-6 md:mt-0">
         <div class="flex flex-col gap-4 items-center justify-center text-center">
           <div class="p-4 rounded-full bg-semantic-0 flex items-center justify-center shrink-0">
             <Icon name="hugeicons:mail-open" class="w-16 h-16 text-black" />
           </div>
-          <h2 class="font-anton text-5xl uppercase text-white leading-tight">
+          <h2 class="font-anton text-4xl md:text-5xl uppercase text-white leading-tight">
             do you have more questions ?
           </h2>
           <p class="text-gray-300 font-poppins">

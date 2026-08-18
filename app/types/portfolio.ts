@@ -9,6 +9,16 @@ export interface Portfolio {
 
   slug: string
 
+  client?: string
+
+  projectDuration?: string
+
+  industry?: string
+
+  projectUrl?: string
+
+  description?: string
+
   featured?: boolean
 
   cta?: boolean

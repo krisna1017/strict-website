@@ -1,7 +1,8 @@
 <template>
   <section class="relative min-h-screen flex items-center justify-center bg-[#0000C8] py-48">
+    <div class="absolute inset-0 bg-noise opacity-40"></div>
     <div
-      class="grid grid-cols-12 grid-rows-2 max-w-7xl h-auto place-items-center px-4 md:px-8 mx-auto"
+      class="grid grid-cols-12 grid-rows-2 max-w-7xl h-auto place-items-center px-4 md:px-8 mx-auto z-10"
     >
       <div class="col-span-2 row-span-1 hidden lg:block">
         <div class="flex items-center justify-start mb-2">

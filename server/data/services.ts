@@ -1,5 +1,5 @@
 // server/data/services.ts
-
+import type { Service } from '~/types/service'
 export const services = [
   {
     id: 1,
@@ -33,4 +33,4 @@ export const services = [
     image: '/images/services/service-3.jpg',
     variant: 'dark',
   },
-]
+] satisfies Service[]

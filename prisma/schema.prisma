@@ -1,0 +1,109 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ====================
+// ENUMS
+// ====================
+
+enum Role {
+  ADMIN
+}
+
+enum BlogStatus {
+  DRAFT
+  PUBLISHED
+}
+
+// ====================
+// USER
+// ====================
+
+model User {
+  id       String @id @default(cuid())
+  name     String
+  email    String @unique
+  password String
+  role     Role   @default(ADMIN)
+
+  blogs   Blog[]
+  sessions Session[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// ====================
+// PORTFOLIO
+// ====================
+
+model Portfolio {
+  id          String  @id @default(cuid())
+  title       String
+  slug        String  @unique
+  description String
+  content     String?
+  image       String?
+  client      String?
+  category    String?
+  year        Int?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// ====================
+// SERVICES
+// ====================
+
+model Service {
+  id          String  @id @default(cuid())
+  title       String
+  slug        String  @unique
+  label       String?
+  description String
+  content     String?
+  image       String?
+  variant     String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// ====================
+// BLOG
+// ====================
+
+model Blog {
+  id        String     @id @default(cuid())
+  title     String
+  slug      String     @unique
+  excerpt   String?
+  content   String
+  thumbnail String?
+  status    BlogStatus @default(DRAFT)
+
+  authorId String
+  author   User   @relation(fields: [authorId], references: [id], onDelete: Cascade)
+
+  publishedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  userId    String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}

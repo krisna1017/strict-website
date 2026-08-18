@@ -13,7 +13,7 @@ defineProps<{
         {{ data.title }}
       </h1>
       <p class="text-lg lg:text-xl uppercase font-poppins">
-        {{ data.label }}
+        {{ data.label || data.category }}
       </p>
     </div>
   </section>

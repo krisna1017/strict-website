@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import PageHero from '~/components/shared/PageHero.vue'
 const route = useRoute()
 
 const { getPortfolio } = usePortfolio()
@@ -14,5 +15,6 @@ if (!portfolio.value) {
 </script>
 
 <template>
+  <PageHero :data="portfolio" />
   <PortfolioDetail :portfolio="portfolio" />
 </template>
